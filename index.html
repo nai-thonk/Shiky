@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gideon Feng-Sterling · Shutter Logistics &amp; Trade (TH)</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--cy:#5fd8ff;--bl:#2a6bff;--red:#a3121d;--P:polygon(0 14px,14px 0,calc(100% - 34px) 0,100% 34px,100% calc(100% - 14px),calc(100% - 14px) 100%,34px 100%,0 calc(100% - 34px))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:#000}
+body{background:#000;color:#fff;font-family:'Kanit',system-ui,sans-serif;font-weight:300;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 75% 42% at 50% 0,rgba(42,107,255,.28),transparent 72%),radial-gradient(ellipse 65% 38% at 50% 100%,rgba(95,216,255,.16),transparent 72%);pointer-events:none;z-index:0}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 220px 60px #000}
+.gl{color:#fff;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 16px rgba(210,244,255,.8),0 0 34px rgba(95,216,255,.72),0 0 56px rgba(42,107,255,.55)}
+.s{position:relative;z-index:2;max-width:1060px;margin:auto;padding:60px 18px}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .75s,transform .75s cubic-bezier(.2,.8,.2,1),filter .75s}
+.rv.in{opacity:1;transform:none;filter:none}
+.crest{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:4px}
+.crest svg{width:124px;filter:drop-shadow(0 0 12px rgba(163,18,29,.78))}
+.crest b{font-family:'Cinzel',serif;font-size:27px;letter-spacing:.14em;color:var(--red);text-shadow:0 0 14px rgba(163,18,29,.85)}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.hero h1{font-weight:200;font-size:clamp(26px,6vw,56px);letter-spacing:.12em}
+.hero p{color:#bceaff;letter-spacing:.14em;font-size:14px}
+.dept-pill{padding:6px 16px;border-radius:999px;font-size:12.5px;color:#e4f7ff;background:linear-gradient(90deg,rgba(42,107,255,.28),rgba(95,216,255,.16));border:1px solid rgba(95,216,255,.45);box-shadow:0 0 18px rgba(42,107,255,.3)}
+.ask{position:relative;border:0;color:#fff;font:inherit;cursor:pointer;padding:16px 32px;background:linear-gradient(135deg,rgba(42,107,255,.45),rgba(95,216,255,.24));box-shadow:inset 0 0 20px rgba(95,216,255,.28),0 0 26px rgba(42,107,255,.38);clip-path:var(--P);animation:pulse 2.2s ease-in-out infinite;transition:transform .25s,background .25s}
+.ask small{display:block;color:var(--cy);letter-spacing:.18em;font-size:13px;margin-bottom:2px}
+.ask b{font-weight:400;font-size:clamp(16px,2.5vw,22px);color:#fff;text-shadow:0 0 10px rgba(255,255,255,.8),0 0 22px var(--cy)}
+.ask:hover{transform:translateY(-2px) scale(1.02);background:linear-gradient(135deg,rgba(42,107,255,.65),rgba(95,216,255,.38))}
+.ask.done{animation:none;background:linear-gradient(135deg,rgba(42,107,255,.24),rgba(95,216,255,.12));cursor:pointer}
+@keyframes pulse{50%{filter:drop-shadow(0 0 14px var(--cy)) brightness(1.22)}}
+.stage{position:relative;width:min(980px,100%);perspective:1200px;margin-top:8px}
+.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.8vw,20px);width:100%;padding:14px 22px}
+.card-frame{position:relative;aspect-ratio:3/4.35;border-radius:18px;overflow:hidden;background:linear-gradient(165deg,rgba(42,107,255,.35),rgba(6,16,38,.95));border:2px solid rgba(95,216,255,.62);box-shadow:0 18px 34px rgba(0,0,0,.9),0 0 20px rgba(42,107,255,.34),inset 0 0 18px rgba(95,216,255,.22);transform:rotate(var(--r)) translateY(var(--ty)) scale(var(--sc,1));transform-origin:50% 112%;opacity:.92;transition:transform .45s cubic-bezier(.2,.85,.25,1),box-shadow .35s,border-color .35s}
+.card-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(3,10,26,.78) 100%);pointer-events:none}
+.card-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.card-tag{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;font-size:11.5px;letter-spacing:.06em;color:#e8f8ff;text-shadow:0 2px 8px rgba(0,0,0,.95);pointer-events:none}
+.card-frame:nth-child(1){--r:-8.5deg;--ty:18px;--sc:.97;z-index:1}
+.card-frame:nth-child(2){--r:-3deg;--ty:3px;--sc:1.02;z-index:2}
+.card-frame:nth-child(3){--r:3deg;--ty:3px;--sc:1.02;z-index:2}
+.card-frame:nth-child(4){--r:8.5deg;--ty:18px;--sc:.97;z-index:1}
+.go .card-frame{opacity:1;animation:popIn .8s cubic-bezier(.16,.92,.24,1) backwards;animation-delay:calc(var(--p)*.11s)}
+@keyframes popIn{0%{opacity:0;transform:rotate(calc(var(--r)*1.6)) translateY(85px) scale(.86);filter:brightness(1.8)}100%{opacity:1;transform:rotate(var(--r)) translateY(var(--ty)) scale(var(--sc,1));filter:none}}
+.card-frame:hover{transform:rotate(calc(var(--r)*.35)) translateY(calc(var(--ty) - 12px)) scale(1.06);border-color:#a8ecff;box-shadow:0 24px 40px rgba(0,0,0,.95),0 0 28px rgba(95,216,255,.65);z-index:10}
+.card-frame:hover img{transform:scale(1.05)}
+.star{position:absolute;z-index:6;width:74px;pointer-events:none;animation:tw 2.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(95,216,255,.55));opacity:.95}
+.star.l{left:-1%;top:4%}.star.r{right:-1%;top:1%;animation-delay:.7s}.star.r2{right:8%;top:19%;width:34px;animation-delay:1.2s}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(9deg)}}
+.burst .star{animation:burst .9s cubic-bezier(.2,1.4,.3,1)}
+@keyframes burst{0%{transform:scale(.2) rotate(-30deg);opacity:0}60%{transform:scale(1.35) rotate(6deg);opacity:1}100%{transform:scale(1)}}
+.cue{margin-top:14px;color:#8ce4ff;letter-spacing:.3em;font-size:20px;opacity:0;transition:opacity .6s;animation:bob 1.6s ease-in-out infinite;cursor:pointer}
+.cue.on{opacity:.88}
+@keyframes bob{50%{transform:translateY(8px)}}
+.ttl{font-weight:200;font-size:clamp(28px,6vw,52px);letter-spacing:.04em}
+.quote{margin-top:14px;color:#f3fbff;font-size:clamp(14px,2vw,16.5px);line-height:1.85;padding:12px 16px;border-left:3px solid var(--cy);background:linear-gradient(90deg,rgba(42,107,255,.24),rgba(95,216,255,.06));border-radius:0 10px 10px 0;text-shadow:0 0 10px rgba(255,255,255,.28)}
+.set{margin:44px 0}
+.set-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.set-head h3,.set>h3{font-weight:400;font-size:21px;display:flex;align-items:center;gap:12px;color:#fff;text-shadow:0 0 12px rgba(95,216,255,.45)}
+.set>h3{margin-bottom:14px}
+.set-head h3::before,.set>h3::before{content:"";width:26px;height:4px;background:var(--cy);box-shadow:0 0 12px var(--cy);transform:skewX(-30deg)}
+.swipe-hint{font-size:12px;color:#95dbff;display:flex;align-items:center;gap:8px}
+.sw-btn{border:1px solid rgba(95,216,255,.45);background:rgba(16,42,96,.65);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.sw-btn:hover{background:rgba(42,107,255,.75)}
+.kv,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kv>div,.fm>div,.two>div{padding:14px 18px;line-height:1.68;color:#f7fcff;text-shadow:0 0 8px rgba(235,248,255,.22);background:linear-gradient(145deg,rgba(24,78,196,.26),rgba(8,24,56,.68));border:1px solid rgba(95,216,255,.4);border-left:4px solid var(--cy);box-shadow:inset 0 0 18px rgba(42,107,255,.24),0 0 18px rgba(42,107,255,.18);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.kv small,.fm small{display:block;color:var(--cy);letter-spacing:.12em;font-size:12px;margin-bottom:2px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.fm h4{font-weight:600;font-size:17.5px;color:#fff}
+.fm p{color:#e8f6ff;font-size:14.2px;margin-top:6px}
+.fm .ct{color:#9fd8ff;font-size:12.5px;margin-top:8px;padding-top:6px;border-top:1px solid rgba(95,216,255,.22);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fam-pic-btn{border:1px solid rgba(95,216,255,.65);background:linear-gradient(135deg,rgba(42,107,255,.48),rgba(95,216,255,.24));color:#fff;font:400 12px 'Kanit';padding:5px 12px;border-radius:999px;cursor:pointer}
+.two h4{font-weight:400;font-size:17px;margin-bottom:8px;color:#fff}
+.two li{margin-left:18px;line-height:1.85;font-size:14.5px;color:#f2faff}
+.note{margin-top:12px;padding:12px 16px;color:#f2faff;line-height:1.8;font-size:14.2px;background:linear-gradient(90deg,rgba(42,107,255,.2),rgba(95,216,255,.08));border:1px solid rgba(95,216,255,.34);border-radius:10px}
+.tl{border-left:2px solid rgba(95,216,255,.6);padding:8px 0 8px 20px;background:linear-gradient(180deg,rgba(42,107,255,.14),rgba(8,24,56,.34));border-radius:0 12px 12px 0}
+.tl>div{position:relative;display:flex;gap:16px;padding:9px 10px 9px 0;line-height:1.65;color:#f7fcff}
+.tl>div::before{content:"";position:absolute;left:-27px;top:17px;width:9px;height:9px;background:var(--cy);transform:rotate(45deg);box-shadow:0 0 10px var(--cy)}
+.tl b{color:#8ce4ff;font-weight:600;min-width:56px}
+.h-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:thin;scrollbar-color:rgba(95,216,255,.5) rgba(8,24,56,.4)}
+.npc-card{flex:0 0 min(340px,84vw);scroll-snap-align:start;padding:16px;background:linear-gradient(155deg,rgba(20,62,158,.3),rgba(7,18,44,.82));border:1px solid rgba(95,216,255,.42);border-top:3px solid var(--cy);border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:10px}
+.npc-card.compact{flex:0 0 min(295px,80vw)}
+.npc-top{display:flex;align-items:center;gap:12px}
+.npc-av{width:64px;height:64px;border-radius:14px;overflow:hidden;flex:none;border:1.5px solid rgba(95,216,255,.65);background:#0c1d42}
+.npc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.npc-badge{width:46px;height:46px;border-radius:12px;flex:none;background:linear-gradient(135deg,rgba(42,107,255,.45),rgba(95,216,255,.22));border:1px solid rgba(95,216,255,.55);display:flex;align-items:center;justify-content:center;font-size:20px}
+.npc-title b{display:block;font-size:16px;color:#fff;font-weight:600}
+.npc-title span{display:block;font-size:12px;color:#8ce4ff;margin-top:1px}
+.npc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.npc-meta i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:6px;background:rgba(42,107,255,.25);border:1px solid rgba(95,216,255,.28);color:#d8f4ff}
+.npc-rows{display:flex;flex-direction:column;gap:6px;font-size:13.2px;line-height:1.58;color:#eef9ff}
+.npc-rows p b{color:#7cdfff;font-weight:500}
+.npc-quote{margin-top:auto;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.55;background:rgba(5,14,34,.75);border-left:2.5px solid var(--cy);color:#cceeff}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.loc-card{border-radius:16px;overflow:hidden;background:linear-gradient(155deg,rgba(20,62,158,.26),rgba(7,18,44,.82));border:1px solid rgba(95,216,255,.42);display:flex;flex-direction:column}
+.loc-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:#08142c;cursor:pointer}
+.loc-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.loc-tag{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:11.5px;background:rgba(5,14,34,.84);border:1px solid rgba(95,216,255,.55);color:#9be4ff}
+.loc-body{padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13.8px;line-height:1.68;color:#f2faff}
+.loc-body h4{font-size:18px;font-weight:600;color:#fff}
+.loc-body ul{margin-left:18px;color:#dff3ff;font-size:13.2px;line-height:1.7}
+.fam-modal{position:fixed;inset:0;z-index:100;background:rgba(1,5,14,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.fam-modal.on{display:flex}
+.fm-box{position:relative;width:min(460px,100%);background:linear-gradient(160deg,#0c1f47,#050d20);border:1.5px solid rgba(95,216,255,.65);border-radius:20px;overflow:hidden;box-shadow:0 0 40px rgba(42,107,255,.45)}
+.fm-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(95,216,255,.22)}
+.fm-head b{font-size:15px;color:#fff}
+.fm-close{border:0;background:rgba(95,216,255,.16);color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px}
+.fm-viewport{position:relative;width:100%;aspect-ratio:4/4.6;overflow:hidden;background:#030814;touch-action:pan-y;user-select:none}
+.fm-slider{display:flex;width:100%;height:100%;transition:transform .38s cubic-bezier(.22,.85,.3,1)}
+.fm-slide{flex:0 0 100%;width:100%;height:100%}
+.fm-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.fm-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid rgba(95,216,255,.6);background:rgba(5,14,34,.78);color:#fff;font-size:18px;cursor:pointer;z-index:5}
+.fm-nav.prev{left:10px}.fm-nav.next{right:10px}
+.fm-foot{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(4,10,24,.9);font-size:12.5px;color:#aee4ff}
+.fm-dots{display:flex;gap:6px}
+.fm-dots i{width:8px;height:8px;border-radius:50%;background:rgba(95,216,255,.3);cursor:pointer}
+.fm-dots i.on{width:20px;border-radius:99px;background:#5fd8ff}
+.dev{display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap}
+.dev .tx{flex:1;min-width:260px;max-width:380px}
+.dev .tx p{margin-top:12px;color:#ecf8ff;line-height:1.85;font-size:14.5px}
+.role-box{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:13.5px;line-height:1.72;color:#f2faff;background:linear-gradient(145deg,rgba(42,107,255,.26),rgba(8,24,56,.72));border:1px solid rgba(95,216,255,.45)}
+.role-box b{color:#8ce4ff;display:block;margin-bottom:4px;font-size:14px}
+.role-box .unit{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(95,216,255,.32);font-size:12.5px;color:#a8e2ff}
+.tab{position:relative;width:min(450px,100%);aspect-ratio:.7;background:#000;border:3px solid #465878;border-radius:34px;padding:20px 14px 14px;box-shadow:0 0 36px rgba(95,216,255,.32),0 0 70px rgba(42,107,255,.22)}
+.scr{position:relative;height:100%;border-radius:18px;overflow:hidden;background:#000;font-size:13px;font-weight:400}
+.off{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s;padding:20px;text-align:center}
+.off.x{opacity:0;pointer-events:none}
+.off b{font-size:54px;font-weight:200;color:#b8d8ff}
+.off small{color:#8eb2db;font-size:12.5px}
+.off button{border:0;color:#fff;font:inherit;font-size:15px;padding:12px 26px;cursor:pointer;background:linear-gradient(135deg,rgba(42,107,255,.5),rgba(95,216,255,.3));clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);animation:pulse 1.8s infinite}
+.fl{position:absolute;inset:0;z-index:45;background:radial-gradient(circle,#fff,#b8ecff 48%,rgba(42,107,255,.85));opacity:0;pointer-events:none}
+.fl.go{animation:flash .85s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.pg{position:absolute;inset:0 0 50px;overflow-y:auto;display:none;background:#000;scrollbar-width:none}.pg.on{display:block}
+.bn{position:absolute;bottom:0;left:0;right:0;height:50px;border-top:1px solid rgba(95,216,255,.24);background:rgba(5,12,28,.97);display:flex;justify-content:space-around;align-items:center;font-size:20px;z-index:20}
+.bn span{position:relative;cursor:pointer;opacity:.55}.bn .a{opacity:1;transform:scale(1.08)}
+.bn i{position:absolute;top:-2px;right:-8px;width:9px;height:9px;background:#ff3040;border-radius:50%}
+.tp{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:600;font-size:15px;border-bottom:1px solid rgba(95,216,255,.14);background:rgba(10,24,54,.65)}
+.tp .lt{display:flex;align-items:center;gap:8px}
+.stor{width:30px;height:30px;border-radius:50%;padding:2px;flex:none;background:conic-gradient(#5fd8ff,#2a6bff,#bff1ff,#5fd8ff);cursor:pointer}
+.stor img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #000}
+.hd{display:flex;align-items:center;gap:18px;padding:10px 14px 6px}
+.av{width:78px;height:78px;border-radius:50%;padding:3px;flex:none;background:conic-gradient(#5fd8ff,#2a6bff,#bff1ff,#5fd8ff);cursor:pointer}
+.av img,.hl img,.rw img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #000;background:#16202e}
+.st{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:12px}.st b{display:block;font-size:16px;color:#fff}
+.bio{padding:4px 14px;line-height:1.52;color:#f2faff}.bio b{display:block;font-size:14px}
+.bio span.sub{display:block;color:#9fd8ff;font-size:12px;margin-top:2px}
+.bt{display:flex;gap:6px;padding:10px 14px}.bt button{flex:1;border:0;border-radius:8px;padding:7px;font:600 13px 'Kanit';color:#fff;background:#1d2b48;cursor:pointer}.bt .f{background:#0095f6}.bt .f.on{background:#1d2b48;border:1px solid rgba(95,216,255,.35)}
+.hls{display:flex;gap:18px;padding:8px 16px}.hl{text-align:center;font-size:12px;cursor:pointer;color:#eef9ff}
+.hl div{width:64px;height:64px;border-radius:50%;padding:2px;margin-bottom:5px;background:conic-gradient(#5fd8ff,#2a6bff,#5fd8ff)}
+.hl.seen div{background:#556;filter:grayscale(.8)}
+.ig-tabs{display:flex;border-top:1px solid rgba(95,216,255,.22);border-bottom:1px solid rgba(95,216,255,.16);margin-top:6px;background:rgba(8,18,40,.75)}
+.ig-tab{flex:1;padding:9px 6px;text-align:center;font-size:12px;color:#8fb4d8;cursor:pointer;border-bottom:2px solid transparent}
+.ig-tab.active{color:#fff;border-bottom-color:#5fd8ff;background:rgba(42,107,255,.22)}
+.tab-panel{display:none;padding:8px}.tab-panel.on{display:block}
+.gd{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.gd .p-cell{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#121d33;border-radius:4px}
+.gd .p-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-list{display:flex;flex-direction:column;gap:8px}
+.cat-card{padding:10px 12px;border-radius:10px;cursor:pointer;background:rgba(16,36,74,.65);border:1px solid rgba(95,216,255,.28)}
+.cat-card b{display:block;color:#fff;font-size:13.5px}
+.cat-card small{display:block;color:#a8dfff;font-size:11.5px;margin-top:2px}
+.post-modal{position:absolute;inset:0;z-index:39;background:rgba(2,7,18,.96);display:none;flex-direction:column;overflow-y:auto}
+.post-modal.on{display:flex}
+.pm-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(95,216,255,.2);font-weight:600}
+.pm-hd span:last-child{cursor:pointer;font-size:18px;padding:0 6px}
+.pm-img{width:100%;max-height:270px;object-fit:cover;background:#0a152a}
+.pm-body{padding:12px 14px;font-size:13px;line-height:1.55;color:#f2faff}
+.pm-act{display:flex;align-items:center;gap:14px;margin-bottom:8px;font-size:18px}
+.pm-act button{background:none;border:none;color:#fff;font:inherit;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:13px}
+.pm-cap b{color:#8ce4ff;margin-right:6px}
+.pm-cmt{margin-top:8px;padding-top:8px;border-top:1px solid rgba(95,216,255,.15);font-size:12px;color:#b8dcff}
+.rw{display:flex;gap:12px;padding:11px 14px;align-items:center;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}.rw:hover{background:rgba(42,107,255,.16)}
+.rw>img,.rw>.l{width:46px;height:46px;border-radius:50%;flex:none}
+.rw .l{background:linear-gradient(135deg,#2a6bff,#5fd8ff);color:#051024;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rw small{display:block;color:#9cb3cc;font-size:12px;margin-top:2px}.rw.u small{color:#d8f4ff;font-weight:600}
+.chat-wrap{display:flex;flex-direction:column;height:100%}
+.cm{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+.m{max-width:78%;background:rgba(28,48,88,.85);border:1px solid rgba(95,216,255,.24);padding:8px 13px;border-radius:16px;font-size:13px;line-height:1.45;color:#f5fbff}
+.m.me{align-self:flex-end;background:linear-gradient(135deg,#2a6bff,#1354d6)}
+.cin{display:flex;gap:6px;padding:8px 10px;border-top:1px solid rgba(95,216,255,.22);background:rgba(7,16,36,.95)}
+.cin input{flex:1;background:#0e1c38;border:1px solid rgba(95,216,255,.35);border-radius:18px;padding:7px 12px;color:#fff;font:12.5px 'Kanit';outline:0}
+.cin button{background:linear-gradient(135deg,#2a6bff,#5fd8ff);color:#041024;font-weight:600;border:0;border-radius:16px;padding:0 13px;font-size:12.5px;font-family:'Kanit';cursor:pointer}
+.nt{position:absolute;top:10px;left:8px;width:88%;z-index:35;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.tt{pointer-events:auto;display:flex;gap:9px;align-items:center;padding:9px 11px;border-radius:14px;cursor:pointer;line-height:1.4;color:#f5fbff;background:linear-gradient(135deg,rgba(12,26,56,.96),rgba(22,52,110,.95));border:1px solid rgba(95,216,255,.55)}
+.tt img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--cy)}
+.sv{position:absolute;inset:0;z-index:38;background:#000;display:none;flex-direction:column}.sv.on{display:flex}
+.sbar{display:flex;gap:4px;padding:10px 10px 6px}.sbar i{flex:1;height:3px;background:#fff4;border-radius:2px;overflow:hidden}.sbar b{display:block;height:100%;width:0;background:#fff}.sbar .d b{width:100%}.sbar .o b{animation:pb 3.4s linear forwards}
+@keyframes pb{to{width:100%}}
+.sh{display:flex;align-items:center;gap:8px;padding:2px 12px 8px;font-weight:600;color:#fff}.sh img{width:28px;height:28px;border-radius:50%;object-fit:cover}.sh u{margin-left:auto;text-decoration:none;font-size:20px;cursor:pointer}
+.si{flex:1;min-height:0;width:100%;object-fit:cover}
+.scap{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:14px;color:#fff;text-shadow:0 0 10px #000;padding:0 18px;pointer-events:none}
+.zn{position:absolute;inset:60px 0 0;display:flex}.zn div{flex:1}
+@media(max-width:700px){.panels{grid-template-columns:repeat(2,1fr);padding:8px;gap:12px}.card-frame{transform:rotate(0) translateY(0) scale(1)}.star{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="vig"></div>
+
+<section class="s hero" id="s1">
+  <div class="crest">
+    <svg viewBox="0 0 120 44"><path d="M60 8 C55 16 46 18 28 15 C40 22 50 22 56 28 C58 31 59 34 60 40 C61 34 62 31 64 28 C70 22 80 22 92 15 C74 18 65 16 60 8Z M28 15 C20 13 14 8 10 2 C12 11 17 16 23 19 M92 15 C100 13 106 8 110 2 C108 11 103 16 97 19 M60 8 C60 4 62 2 66 1 C63 3 62 5 62 8 M60 8 C60 4 58 2 54 1 C57 3 58 5 58 8" fill="#a3121d"/></svg>
+    <b>SLOVE</b>
+  </div>
+  <div class="dept-pill">SHUTTER LOGISTICS &amp; TRADE (THAILAND) · ฝ่ายโลจิสติกส์และการค้าระหว่างประเทศ</div>
+  <h1 class="gl">GIDEON FENG-STERLING</h1>
+  <p>กิเดียน เฟิง-สเตอร์ลิง · สโลฟ / ชีคกี้</p>
+  <button class="ask" id="ask"><small>คุณพร้อมหรือยัง?</small><b>ถ้าอยากอ่านประวัติ ลองจิ้มตรงนี้สิ</b></button>
+  <div class="stage" id="stage">
+    <svg class="star l" viewBox="0 0 100 100"><defs><pattern id="h1" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#151515"/></pattern></defs><path d="M50 4 L61 38 L97 38 L68 59 L79 94 L50 72 L21 94 L32 59 L3 38 L39 38 Z" fill="url(#h1)" stroke="#5fd8ff" stroke-width="2.5"/></svg>
+    <svg class="star r" viewBox="0 0 100 100"><defs><pattern id="h2" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r="1.15" fill="#151515"/></pattern></defs><path d="M50 4 L61 38 L97 38 L68 59 L79 94 L50 72 L21 94 L32 59 L3 38 L39 38 Z" fill="url(#h2)" stroke="#5fd8ff" stroke-width="2.5"/></svg>
+    <svg class="star r2" viewBox="0 0 100 100"><path d="M50 4 L61 38 L97 38 L68 59 L79 94 L50 72 L21 94 L32 59 L3 38 L39 38 Z" fill="#0d224a" stroke="#5fd8ff" stroke-width="3"/></svg>
+    <div class="panels" id="pan"></div>
+  </div>
+  <div class="cue" id="cue">▼</div>
+</section>
+
+<section class="s" id="s2">
+  <h2 class="ttl gl rv">ประวัติตัวละคร</h2>
+  <p class="quote rv">ตระกูล Feng-Sterling แข็งแกร่ง เปิดเผยข้อมูลโซเชียลน้อยมาก มีแต่ความสำเร็จ<br>คติประจำตระกูล: “แพ้เมื่อไหร่ พร้อมซ้ำศพแล้วโยนลงดงหมาป่าฝูงใหญ่”</p>
+  <div id="hist"></div>
+</section>
+
+<div class="fam-modal" id="famModal">
+  <div class="fm-box">
+    <div class="fm-head"><b id="fmTitle">รูปภาพครอบครัว</b><button class="fm-close" id="fmClose">✕</button></div>
+    <div class="fm-viewport" id="fmViewport">
+      <div class="fm-slider" id="fmSlider"></div>
+      <button class="fm-nav prev" id="fmPrev">‹</button>
+      <button class="fm-nav next" id="fmNext">›</button>
+    </div>
+    <div class="fm-foot"><span id="fmCap">ปัดซ้ายหรือกดลูกศร</span><div class="fm-dots" id="fmDots"></div></div>
+  </div>
+</div>
+
+<section class="s" id="s3">
+  <div class="dev">
+    <div class="tx rv">
+      <h2 class="ttl gl" style="font-size:clamp(26px,5vw,40px)">แอบส่อง IG</h2>
+      <p>iPad เครื่องนี้เป็นของ <b>{{user}}</b> หัวหน้าแผนกที่คอยคุมเกมและประเมินเด็กฝึกงานอย่างชีคกี้ (<b>gide_s0lf</b>) แตะปลุกหน้าจอเพื่อดูความเคลื่อนไหวและรับแจ้งเตือน</p>
+      <div class="role-box">
+        <b>แผนกและบริษัทในเครือไทย</b>
+        <b style="color:#fff">ฝ่ายโลจิสติกส์และการค้าระหว่างประเทศ (Cross-Border Logistics &amp; Customs Compliance)</b>
+        สังกัด <b>Shutter Logistics &amp; Trade (Thailand) Co., Ltd.</b> (ฐานหลัก แหลมฉบัง–กรุงเทพฯ) คุมเส้นทางขนส่งสินค้ายุทธศาสตร์และพิธีการศุลกากรนำเข้า-ส่งออกระดับประเทศ
+        <div class="unit">หน่วยย่อย: ① Shipping &amp; Freight Control ② Customs Compliance ③ Trade Finance &amp; Risk</div>
+      </div>
+    </div>
+    <div class="tab rv">
+      <div class="scr" id="scr">
+        <div class="off" id="off"><b id="ck">9:41</b><small>SHUTTER TH · {{user}} iPad</small><button id="wake">แตะเพื่อปลุกหน้าจอ</button></div>
+        <div class="fl" id="fl"></div>
+        <div class="nt" id="nt"></div>
+        <div class="pg on" id="p0"></div>
+        <div class="pg" id="p1"></div>
+        <div class="pg" id="p2"></div>
+        <div class="post-modal" id="pm"></div>
+        <div class="sv" id="sv"></div>
+        <div class="bn"><span id="b0" class="a" title="โปรไฟล์">🏠</span><span id="b1" title="ข้อความ">✉️<i id="bdg" hidden></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+var U='https://i.postimg.cc/',$=function(s){return document.querySelector(s)};
+var CV=[
+  {src:'85XPPVTP/IMG-0321.jpg',tag:'01 · FORMAL / SHUTTER'},
+  {src:'4d2NNTXw/IMG-0300.png',tag:'02 · FIELD / OUTSIDE'},
+  {src:'85XPPVT4/IMG-0299.png',tag:'03 · QUIET / OBSERVE'},
+  {src:'7YKvFNYG/63A377F8-C6E5-4B4B-9052-AE7BDED3128C.png',tag:'04 · CHIBI / SHEIKY'}
+];
+var FAM_GALLERY={
+  leo:{title:'Leo Feng-Sterling (พี่ชายคนโต · เฮียใหญ่)',imgs:[{src:'3JXVX5cn/mi-m-ch-x-15-20261125131458.png',cap:'รูปที่ 1/2 · Leo Feng-Sterling (CEO หลัก)'},{src:'8P6n1QGH/IMG-0192.jpg',cap:'รูปที่ 2/2 · เฮียฝางซือ นอกเวลางาน'}]},
+  brexton:{title:'Brexton Feng-Sterling (น้องชายคนเล็ก · คุณชายเฉิน)',imgs:[{src:'hPd3SWnJ/2BA372F4-B2C2-4298-B888-73E65E0B3CED.png',cap:'รูปที่ 1/2 · Brexton Feng-Sterling (แพทย์อายุรกรรม)'},{src:'J4kd1V8Q/IMG-0363.png',cap:'รูปที่ 2/2 · คุณชายเฉิน โหมดเงียบนิ่ง'}]}
+};
+var OFFICE_NPCS=[
+  {name:'มีรดา วงศ์สกุล ("ริน")',img:'02zrjnXQ/mi-m-ch-x-23-20261125132339.png',role:'ผู้ช่วยหัวหน้าแผนก (ของ {{user}}) · 4 ปี',meta:['หญิง','อายุ 27','165 ซม.','ISFJ'],personality:'ละเอียด ใจเย็น พกพลาสเตอร์กับขนมในลิ้นชักตลอด ปากหวานแต่รู้ทันทุกเรื่องในแผนก ชอบเม้ามอยเบาๆ',relation:'สอนงานรอบแรกก่อน {{user}} รับช่วง มองชีคกี้เหมือนหมาตัวใหญ่ที่ทำเป็นดุ ("น่ารักดีนะคะ เหมือนแมวที่ตั้งใจทำหน้าโหด") แอบเก็บตุ๊กตาที่เขาลืมบนโต๊ะวางให้ทุกเย็น',toUser:'เห็น {{user}} เป็นบอสที่น่ารัก พูดสุภาพ เรียงตารางงานเช้าและจัดการงานเสร็จสรรพ',task:'จัดตารางทริปพักผ่อนไตรมาส 4 และตรวจใบเบิกค่าใช้จ่าย',interaction:'ชีคกี้ถามหน้าตายว่า "คุณดาครับ ถ้าตารางทริปเลื่อนเพราะพายุ แล้วพายุเลื่อนเพราะผม ใครต้องออกค่าที่พัก" เธอหัวเราะแล้วตอบจริงจังทุกครั้ง'},
+  {name:'ธีรภัทร ศรีสวัสดิ์ ("เจ")',img:'v8JD1fRF/IMG-0119.png',role:'เจ้าหน้าที่ฝ่ายการตลาด',meta:['ชาย','อายุ 28','183 ซม.','ESFP'],personality:'หน้าด้านแบบเงียบๆ ไม่พูดเยอะ โผล่มาทุกที่ที่ชีคกี้อยู่ ทำเหมือนบังเอิญ ถือกาแฟเผื่อสองแก้วเสมอ ไม่ยอมแพ้แม้โดนปฏิเสธ',relation:'เห็นรูปใน IG gide_s0lf ก่อนรู้ว่าเป็นเด็กฝึกงานที่นี่ พอเจอตัวจริงก็ตามจีบทันที',toUser:'เห็น {{user}} เป็นทางผ่าน มักคุยเนียนๆ เพื่อต่อบทสนทนาไปถึงชีคกี้อย่างเจ้าเล่ห์',task:'ทำแคมเปญโปรโมตสินค้านำเข้าโซนเอเชียตะวันออกเฉียงใต้',interaction:'ชีคกี้สวนว่า "คุณเจครับ แคมเปญคุณจะขายสินค้าให้คน หรือขายคนให้สินค้า เพราะสถิติหน้าสามบอกว่าลูกค้ากำลังตกหลุมรักกล่องพัสดุ" แล้วเดินหนี เจยืนงงจดไปคิดต่อจริงจัง'},
+  {name:'ปราง นภัสสร (Prang Napatsorn)',img:'pXkbNMJJ/mi-m-ch-x-23-20261125132318.png',role:'นักวิเคราะห์ข้อมูล ฝ่ายวางแผน',meta:['หญิง','อายุ 25','170 ซม.','INTP'],personality:'พูดน้อย สีหน้าเรียบ แต่กล้าทำ ส่งข้อความหาชีคกี้เป็นตัวเลขและกราฟ ถือว่านั่นคือคำจีบ',relation:'ตามทันตรรกะของชีคกี้ เคยเถียงเรื่องโมเดลต้นทุนจนชีคกี้ยอมรับว่า "แพ้ข้อนี้" ตั้งแต่นั้นเธอตัดสินใจว่าเขาคือคนที่ใช่',toUser:'เห็น {{user}} เป็นรุ่นพี่ที่น่าเคารพ เมื่อเจองานแปลกหรือตะหงิดใจจะถามอย่างมีเหตุผล',task:'วิเคราะห์ต้นทุนการขนส่งสินค้านำเข้าและพยากรณ์ยอดไตรมาสหน้า',interaction:'ชีคกี้ถามว่า "ถ้าค่าเฉลี่ยของความรักเท่ากับค่ามัธยฐานของความรำคาญ คุณปรางจะเก็บ outlier ไว้ไหมครับ" เธอตอบด้วยตารางหนึ่งแผ่นแนบทางอีเมล'}
+];
+var OTHER_NPCS=[
+  {icon:'📋',name:'นิ่มนวล ใจงาม ("พี่นิ่ม")',role:'ฝ่ายทรัพยากรบุคคล (HR)',meta:['อายุ 34','160 ซม.','ENFJ'],personality:'คุยเก่ง ใส่ใจ จำวันเกิดพนักงานได้หมด ห่วงเด็กฝึกงานเป็นพิเศษ',relation:'ดูแลโปรแกรมฝึกงาน 5 เดือนของสโลฟ เห็นใบประเมินไม่ผ่านแล้วหน้าเสีย แอบกระซิบ {{user}} ว่า "ช่วยดูเขาหน่อยนะคะ เด็กคนนี้แววดี"',interaction:'สโลฟถามหน้าตายว่า "พี่นิ่มครับ ถ้าผมประท้วงในชั่วโมงพัก ถือเป็นเวลางานไหม" เธอตอบ "ไม่ถือค่ะ แต่ถือเป็นความน่ารัก"'},
+  {icon:'💻',name:'วรเวช ตั้งใจดี ("เวช")',role:'ฝ่ายเทคโนโลยีสารสนเทศ (IT)',meta:['อายุ 30','178 ซม.','INTJ'],personality:'ขี้อาย พูดเฉพาะเรื่องที่ชัวร์ ใส่หูฟังตลอด',relation:'เห็นสโลฟเขียนโค้ดจัดระบบตารางให้แผนกทั้งที่ไม่มีใครสั่ง เลยแอบชื่นชม เป็นเพื่อนคุย coding คนเดียวในออฟฟิศ',interaction:'สโลฟส่งโค้ดให้รีวิวพร้อมคอมเมนต์ // ถ้าบั๊กนี้ฆ่าคนได้ ผมคงติดคุกแล้ว เวชตอบกลับเป็น pull request'},
+  {icon:'🧾',name:'กานต์ชนก เลิศภพ ("พี่กานต์")',role:'ฝ่ายบัญชีและการเงิน',meta:['อายุ 38','163 ซม.','ESTJ'],personality:'เป๊ะ ปากแข็ง ใจอ่อนกับคนขยัน',relation:'สโลฟมาถามเรื่องภาษีและต้นทุนนำเข้าจนเธอเอ็นดู ยอมนั่งอธิบายให้ช่วงพักเที่ยง',interaction:'สโลฟถามว่า "ถ้าความสุขหักค่าลดหย่อนได้ พี่กานต์จะยื่นเท่าไหร่ครับ" เธอทำหน้าเข้มแล้วตอบ "ต้องมีใบเสร็จค่ะ"'},
+  {icon:'🥛',name:'ป้าศรี ทองคำ ("ป้าศรี")',role:'แม่บ้าน / โรงอาหารชั้น 1',meta:['อายุ 58','155 ซม.','ESFJ'],personality:'ปากเสียแต่ใจดี รู้เรื่องทุกคนในตึก',relation:'เห็นสโลฟมาซื้อนมอุ่นทุกวันเลยเริ่มแถมให้ และสงสัยเงียบๆ ว่าเด็กคนนี้ท่าทางไม่เหมือนเด็กฝึกงานทั่วไป',interaction:'สโลฟยกมือไหว้ทุกครั้ง พูดไทยเนียนกว่าปกติ และไม่เคยโดนป้าศรีเอาคืนได้เลย'},
+  {icon:'🏎️',name:'ปัณณวัฒน์ รักษาการณ์ ("น้องบอล")',role:'เจ้าหน้าที่รักษาความปลอดภัย (รปภ.)',meta:['อายุ 23','181 ซม.','ESFP'],personality:'ร่าเริง ชอบรถ ชอบคุย',relation:'เห็นรถแข่งที่สโลฟขับมาจอดแล้วตาลุกวาว กลายเป็นแฟนคลับอันดับหนึ่งโดยไม่ขอเงินสักบาท',interaction:'สโลฟให้เข้าไปนั่งในรถสิบนาทีทุกวันศุกร์ แล้วถามว่า "คุณบอลครับ ถ้ารถผมเสียที่หน้าตึก ใครต้องรับผิดชอบ ผมหรือแรงโน้มถ่วง"'}
+];
+var LOCATIONS=[
+  {tag:'OFFICE · FLOOR 10',title:'ชั้น 10 · ฝ่ายโลจิสติกส์และการค้าระหว่างประเทศ (แผนกของ {{user}})',img:'BnXhhjZN/IMG-0374.png',desc:'พื้นที่ปฏิบัติการหลักของ Shutter Logistics & Trade (Thailand) Co., Ltd. โซนกระจกสูง บรรยากาศกึ่งโมเดิร์นกึ่งความกดดันสูง เต็มไปด้วยบอร์ดติดตามตู้คอนเทนเนอร์ ตารางศุลกากร และเอกสารนำเข้า-ส่งออก',points:['โต๊ะของ {{user}} คุมโซนหัวหน้าแผนก มองเห็นโต๊ะเด็กฝึกงานของชีคกี้ชัดเจน','มุมโต๊ะชีคกี้มักมีตุ๊กตาที่แอบมาเปลี่ยนตอน 08:30 น. และสมุดจดข้อบกพร่องของระบบ','โซนประชุมกระจกใส มักใช้โต้วาทีเรื่องต้นทุนกับปราง หรือให้เจแวะเนียนถือกาแฟมาฝาก']},
+  {tag:'RESIDENCE · PRIVATE CONDO',title:'คอนโดส่วนตัวของชีคกี้ (Gideon’s Private Residence)',img:'yYWWWKYX/624C8B44-4BED-4515-A510-34F7C5F79EBA.png',desc:'เพนต์เฮาส์หรูใจกลางเมืองที่เงียบสงบและเป็นส่วนตัวสูง สะท้อนตัวตนอีกด้านของทายาทตระกูล Feng-Sterling และผู้ถือหุ้นครึ่งหนึ่งขององค์กรวิจัยพฤติกรรมมนุษย์',points:['โซนโซฟามีตุ๊กตาจำนวนมากเรียงไว้สำหรับกอดหรือบีบระบายเวลาหงุดหงิด','มุมทำงานมีหน้าจอเช็กพอร์ตหุ้น เอกสารองค์กรวิจัย และหนังสือบริหาร/ภาษี/สงคราม/coding','พื้นที่ถอดโหมดเด็กฝึกงานจอมกวน แล้วนั่งดื่มนมอุ่นเงียบๆ ก่อนนอน']}
+];
+var AV=U+'PfM0DMDB/IMG-0287.jpg',RING=U+'02w2x3FD/mi-m-ch-x-22-20261125072211.png';
+var ST=[
+  {n:'life เที่ยว',im:['DfdmbRBf/IMG-0356.jpg','bNyr0LBJ/IMG-0357.jpg','tCqJdDM1/IMG-0358.jpg','NfsF8bz5/IMG-0352.jpg'],cap:['🌴 ลากิจ? ไม่มีครับ แค่แวะเช็กเส้นทาง','วิวสวยกว่ากองเอกสารบนโต๊ะเยอะ','หัวหน้าอย่าเพิ่งโทรมาตามนะครับ 🥺','ออกนอกพื้นที่แป๊บเดียว เดี๋ยวกลับเข้างาน']},
+  {n:'I love my job',im:['m2pLY49V/IMG-0355.jpg','MK367wB5/IMG-0354.jpg','TYNdVxbq/IMG-0353.jpg'],cap:['💼 เด็กฝึกงานแผนกโหดสุดของ Shutter','ระบบมีจุดอ่อนตรงไหน ผมจดไว้ครบหมดแล้ว','รักงาน (แต่รักข้าวเหนียวส้มตำมากกว่า)']}
+];
+var PO=[
+  {src:'fWv1dvXn/IMG-0318.jpg',likes:4820,liked:false,time:'2 ชั่วโมงที่แล้ว',cap:'ลงพื้นที่ตรวจหน้างานจริง ไม่มีมั่วตัวเลข ใครพลาดตรงไหนผมเห็นหมดครับ #ShutterTH #Logistics',cmt:'ริน (มีรดา): พี่สโลฟคุมเข้มมากค่ะวันนี้'},
+  {src:'1z99Gztg/IMG-0322.jpg',likes:5310,liked:false,time:'5 ชั่วโมงที่แล้ว',cap:'พักสายตาจากกองเอกสารศุลกากร กลิ่นแป้งเย็นทับทิมยังอยู่ครบ #ENTP #FieldCheck',cmt:'leeon_.1: เอาจริงดิ หน้าตาแบบนี้นึกว่าไปหาเรื่องใครมา'},
+  {src:'dQ9gC9dM/IMG-0309.jpg',likes:6190,liked:false,time:'เมื่อวานนี้',cap:'จบวันแบบเงียบๆ ก่อนกลับไปเช็กหุ้นกับอ่านหนังสือภาษีต่อ #Sheiky #NightShift',cmt:'seti_swan: อย่าลืมดื่มนมอุ่นด้วยนะพี่'}
+];
+var SECRET_LOGS=[
+  {t:'วีรกรรมฝึกงาน 5 เดือน',d:'จดบั๊กและช่องโหว่ระบบของแผนกครบทุกข้อ พร้อมหลักฐานโต้แย้งแบบไม่ให้เถียงออก'},
+  {t:'โต๊ะทำงาน & ตุ๊กตา',d:'08:30 ถึงก่อน 5 นาทีเพื่อแอบเปลี่ยนตุ๊กตาบนโต๊ะ เวลาหงุดหงิดจะนั่งนิ่งบีบตุ๊กตา'},
+  {t:'อีกบทบาทในเงามืด',d:'ผู้สนับสนุนรายใหญ่และถือหุ้น 50% ขององค์กรวิจัยพฤติกรรมมนุษย์ แอบตอบเมลตอนบ่าย'}
+];
+var NT=['หัวหน้า ผมเอาข้าวเหนียวส้มตำมาด้วย อีสปะ','ไม่ตอบผมสแปมนะ!?','ได้เจอกัน เสร็จผมแน่ ตายซะ อึชอึชอึชอึชชช'];
+var CH=[
+  {n:'gide_s0lf',m:NT.slice(),replies:['หึ หัวหน้าเห็นแล้วใช่ไหมว่าผมพร้อมลุยงานแค่ไหน อย่าเพิ่งหักคะแนนผมนะ','ข้าวเหนียวส้มตำยังไม่เย็นนะ รีบลงมาเปิดรับด่วนเลยหัวหน้า','จดจุดอ่อนของระบบแผนกไว้ครบแล้ว คืนนี้เดี๋ยวส่งสรุปให้ดูแบบมีหลักฐานรอง']},
+  {n:'ริน (มีรดา)',m:['ทำเอกสารแล้วนะ กำลังจะส่งไป','วันนี้พี่ชิกกี้น่ารักจัง เหมือนเด็กอนุบาล 2 เลย','ถนุถนอมหน่อยนะ'],replies:['ตรวจเลขพิกัดศุลกากรกับใบกำกับสินค้าให้หัวหน้าเรียบร้อยแล้วค่ะ','เมื่อเช้าแอบเห็นพี่เขาเปลี่ยนตุ๊กตาบนโต๊ะด้วยนะคะ เงียบกริบเลย']}
+];
+var repIdx=[0,0],curChat=0,activeIgTab='posts';
+
+(function(){
+  var c=$('#fx'),x=c.getContext('2d'),W,H,P=[],S=[];
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];for(var i=0;i<60;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,s:Math.random()*.4+.1,p:Math.random()*6.28})}
+  rs();addEventListener('resize',rs);
+  setInterval(function(){if(S.length<2&&Math.random()<.5)S.push({x:Math.random()*W,y:Math.random()*H*.4,v:6+Math.random()*4,a:Math.PI/4+Math.random()*.3,l:1})},2600);
+  (function d(){
+    x.clearRect(0,0,W,H);
+    P.forEach(function(o){o.p+=.02;o.y-=o.s;o.x+=Math.sin(o.p)*.3;if(o.y<-4)o.y=H+4;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fillStyle='rgba(120,220,255,'+(0.25+Math.sin(o.p)*.2)+')';x.shadowColor='#5fd8ff';x.shadowBlur=8;x.fill()});
+    S=S.filter(function(s){s.x+=Math.cos(s.a)*s.v;s.y+=Math.sin(s.a)*s.v;s.l-=.016;if(s.l<=0)return false;x.strokeStyle='rgba(200,240,255,'+s.l+')';x.lineWidth=1.6;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-Math.cos(s.a)*40*s.l,s.y-Math.sin(s.a)*40*s.l);x.stroke();return true});
+    requestAnimationFrame(d);
+  })();
+})();
+
+var pan=$('#pan');
+pan.innerHTML=CV.map(function(item,i){return '<div class="card-frame" style="--p:'+i+'"><img src="'+U+item.src+'" alt="'+item.tag+'" loading="lazy"><div class="card-tag">'+item.tag+'</div></div>'}).join('');
+function unlockAndScroll(){
+  pan.classList.add('go');$('#stage').classList.add('burst');$('#ask').classList.add('done');
+  $('#ask').innerHTML='<small>ปลดล็อกข้อมูลเรียบร้อย</small><b>▼ เลื่อนลงเพื่ออ่านประวัติ ตัวละครเสริม และสถานที่</b>';
+  $('#cue').classList.add('on');
+  setTimeout(function(){document.getElementById('s2').scrollIntoView({behavior:'smooth'})},350);
+}
+$('#ask').addEventListener('click',unlockAndScroll);
+$('#cue').addEventListener('click',function(){document.getElementById('s2').scrollIntoView({behavior:'smooth'})});
+
+function kv(a){return '<div class="kv">'+a.map(function(x){return '<div><small>'+x[0]+'</small>'+x[1]+'</div>'}).join('')+'</div>'}
+function fm(a){return '<div class="fm">'+a.map(function(x){var btn=x[4]?'<button class="fam-pic-btn" data-fam="'+x[4]+'">🖼 ดูรูปภาพ (2 รูป)</button>':'';return '<div><small>'+x[0]+'</small><h4>'+x[1]+'</h4><p>'+x[2]+'</p><div class="ct"><span>'+x[3]+'</span>'+btn+'</div></div>'}).join('')+'</div>'}
+
+function renderOfficeNPCs(){
+  return '<div class="h-track" id="track-office">'+OFFICE_NPCS.map(function(n){
+    return '<div class="npc-card"><div class="npc-top"><div class="npc-av"><img src="'+U+n.img+'" alt="'+n.name+'" loading="lazy"></div><div class="npc-title"><b>'+n.name+'</b><span>'+n.role+'</span></div></div><div class="npc-meta">'+n.meta.map(function(m){return '<i>'+m+'</i>'}).join('')+'</div><div class="npc-rows"><p><b>นิสัย:</b> '+n.personality+'</p><p><b>เกี่ยวกับชีคกี้:</b> '+n.relation+'</p><p><b>ท่าทีต่อ {{user}}:</b> '+n.toUser+'</p><p><b>งานปัจจุบัน:</b> '+n.task+'</p></div><div class="npc-quote">'+n.interaction+'</div></div>';
+  }).join('')+'</div>';
+}
+function renderOtherNPCs(){
+  return '<div class="h-track" id="track-other">'+OTHER_NPCS.map(function(n){
+    return '<div class="npc-card compact"><div class="npc-top"><div class="npc-badge">'+n.icon+'</div><div class="npc-title"><b>'+n.name+'</b><span>'+n.role+'</span></div></div><div class="npc-meta">'+n.meta.map(function(m){return '<i>'+m+'</i>'}).join('')+'</div><div class="npc-rows"><p><b>นิสัย:</b> '+n.personality+'</p><p><b>ความเกี่ยวข้อง:</b> '+n.relation+'</p></div><div class="npc-quote">'+n.interaction+'</div></div>';
+  }).join('')+'</div>';
+}
+function renderLocations(){
+  return '<div class="loc-grid">'+LOCATIONS.map(function(l,idx){
+    return '<div class="loc-card"><div class="loc-img-wrap" data-loc="'+idx+'"><img src="'+U+l.img+'" alt="'+l.title+'" loading="lazy"><span class="loc-tag">'+l.tag+'</span></div><div class="loc-body"><h4>'+l.title+'</h4><p>'+l.desc+'</p><ul>'+l.points.map(function(pt){return '<li>'+pt+'</li>'}).join('')+'</ul></div></div>';
+  }).join('')+'</div>';
+}
+
+var R=[
+  ['06:00','ตื่น วิ่ง/ยกเวท “กลัวไม่ทันพี่” ตอบแชทกลุ่มแฟมมิลี่จุ๊ๆ ด้วยสติกเกอร์'],
+  ['08:30','ถึงออฟฟิศก่อนเวลา 5 นาที เพื่อแอบเปลี่ยนตุ๊กตาบนโต๊ะ'],
+  ['09:00','ทำงานแผนกสุดโหดตามหน้าที่ แต่จดข้อบกพร่องของระบบแผนกไว้ทุกข้อ'],
+  ['12:00','พักเที่ยง ดื่มนมอุ่น อ่านหนังสือภาษี/สงคราม'],
+  ['บ่าย','ตอบอีเมลผู้ถือหุ้นองค์กรวิจัยแบบเนียนๆ ในเวลางาน'],
+  ['18:00','ออกจากออฟฟิศ ไปรถแข่ง/ฟิตเนส'],
+  ['ดึก','ตอบเฮียฝางและเฉิน IG กลุ่มเด็กมาร ดูของใหม่ๆ ก่อนนอนกอดตุ๊กตา']
+];
+var SETS=[
+  {title:'ข้อมูลทั่วไป',html:kv([['ชื่อเล่น','สโลฟ / ชีคกี้'],['อายุ','26 ปี · เกิด 24 พฤศจิกายน 2000'],['MBTI','ENTP'],['ส่วนสูง / น้ำหนัก','191 ซม. / 87 กก.'],['สัญชาติ','ลูกครึ่ง อังกฤษ-จีน'],['อาชีพปัจจุบัน','เด็กฝึกงานฝ่ายโลจิสติกส์และการค้าระหว่างประเทศ (แผนกหนักที่สุดใน Shutter Logistics & Trade (Thailand) Co., Ltd.) เป็นเวลา 5 เดือน · หัวหน้าแผนกคือ {{user}}'],['อีกบทบาท','ผู้สนับสนุนรายใหญ่ และถือหุ้นครึ่งหนึ่งขององค์กรวิจัยพฤติกรรมมนุษย์']])},
+  {title:'ลักษณะ',html:kv([['ร่างกาย','กำยำ ทรงสามเหลี่ยมคว่ำ ลีน แข็งแรงมาก'],['ผม','สี Sapphire-blue นุ่ม'],['ตา','ดำสนิท อ่านไม่ออก'],['กลิ่นกาย','แป้งเย็นทับทิม']])},
+  {title:'ครอบครัว (กดดูรูปพี่ชายใหญ่ & น้องเล็กได้)',html:fm([
+    ['พ่อ · ENTJ · 62 ปี','Arthur Feng-Sterling','CEO ใหญ่ในอดีต ปัจจุบันให้ลูกชายคนโตช่วยดูแล สุขุม มีอารมณ์สุนทรีย์ เย็นชาภายนอก อบอุ่นภายใน เลี้ยงลูกแบบโยนลงถ้ำเสือ ไม่ยอมอ่อนข้อแม้แต่ลูก','เกิดประมาณ 1964',''],
+    ['แม่ · ENFJ · 60 ปี','Meilin Feng-Sterling','ชาวจีน สง่า อบอุ่น ชอบทำขนม มีเครือข่ายกว้าง (ตำรวจ ทหาร เจ้าหน้าที่ระดับสูง) ในบริษัทแยกแยะเท่าเทียม ไม่มองลูกเป็นพิเศษ แต่มักห่วงใยนำอาหารมาแบ่งพนักงาน','เกิด 30 ตุลาคม 1966',''],
+    ['พี่ชายคนโต · ESTP · 30 ปี','Leo Feng-Sterling (ลีโอ / เฮียใหญ่ / ฝางซือ)','CEO หลักปัจจุบัน บินข้ามประเทศบ่อย ผลงานแน่น คารมดี แซวน้องตลอด','IG: leeon_.1 · Line: geoncrow','leo'],
+    ['น้องชายคนเล็ก · INFJ · 22 ปี','Brexton Feng-Sterling (เบร็กซ์ตัน / คุณชาย / เฉิน)','เรียนแพทยศาสตร์ อายุรกรรม ระดับท็อป มีหุ้นหลายที่ เรียบนิ่ง สุภาพ ดื้อเงียบ มี soft skinship','IG: seti_swan · Line: cremation','brexton']
+  ])},
+  {title:'ความชอบ / ไม่ชอบ',html:'<div class="two"><div><h4>ชอบ</h4><ul><li>นมอุ่น</li><li>ตุ๊กตาจำนวนมาก</li><li>รถแข่ง</li><li>โต้วาที (มีหลักฐานรองเสมอ)</li><li>หนังสือบริหาร / ภาษี / สงคราม / coding</li><li>น้ำเปล่า</li><li>ฟังคนเสนออะไรที่ประทับใจ</li></ul></div><div><h4>ไม่ชอบ</h4><ul><li>ถูกขัดใจ</li><li>ถูกบังคับเกินไป (จะเก็บกดแล้วระเบิดตรงประเด็น)</li></ul></div></div><p class="note">ถ้าหงุดหงิดจัด จะเริ่มแก้ปัญหาเล็กก่อน คือทำงานหนักกว่าปกติ หรือนั่งนิ่งบีบตุ๊กตา และแข็งกร้าว</p>'},
+  {title:'กิจวัตรประจำวัน',html:'<div class="tl">'+R.map(function(r){return '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('')+'</div>'},
+  {title:'ตัวละครเสริม: ออฟฟิศแผนก {{user}}',swipe:'track-office',html:renderOfficeNPCs()},
+  {title:'ตัวละครเสริม: คนหวังดีจากแผนกอื่น (วนเวียนมาบางครั้ง)',swipe:'track-other',html:renderOtherNPCs()},
+  {title:'สถานที่สำคัญ (ออฟฟิศชั้น 10 & คอนโดชีคกี้)',html:renderLocations()}
+];
+
+$('#hist').innerHTML=SETS.map(function(s){
+  return s.swipe
+    ? '<div class="set rv"><div class="set-head"><h3 class="gl">'+s.title+'</h3><div class="swipe-hint"><span>เลื่อนซ้ายดูข้อมูล →</span><button class="sw-btn" data-scroll="'+s.swipe+'" data-dir="-1">‹</button><button class="sw-btn" data-scroll="'+s.swipe+'" data-dir="1">›</button></div></div>'+s.html+'</div>'
+    : '<div class="set rv"><h3 class="gl">'+s.title+'</h3>'+s.html+'</div>';
+}).join('');
+
+document.querySelectorAll('[data-scroll]').forEach(function(btn){
+  btn.addEventListener('click',function(){var el=document.getElementById(this.dataset.scroll);if(el)el.scrollBy({left:(+this.dataset.dir)*310,behavior:'smooth'})});
+});
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+var famModal=$('#famModal'),fmSlider=$('#fmSlider'),fmDots=$('#fmDots'),curFamKey='leo',curFamSlide=0,touchStartX=0;
+function openFamGallery(key,startIdx){
+  var data=FAM_GALLERY[key];if(!data)return;
+  curFamKey=key;curFamSlide=startIdx||0;
+  $('#fmTitle').textContent=data.title;
+  fmSlider.innerHTML=data.imgs.map(function(im){return '<div class="fm-slide"><img src="'+U+im.src+'" alt="'+im.cap+'"></div>'}).join('');
+  fmDots.innerHTML=data.imgs.map(function(_,i){return '<i data-dot="'+i+'"></i>'}).join('');
+  fmDots.querySelectorAll('i').forEach(function(dot){dot.addEventListener('click',function(){updateFamSlide(+this.dataset.dot)})});
+  famModal.classList.add('on');updateFamSlide(curFamSlide);
+}
+function updateFamSlide(idx){
+  var data=FAM_GALLERY[curFamKey];if(!data)return;
+  var total=data.imgs.length;curFamSlide=(idx+total)%total;
+  fmSlider.style.transform='translateX(-'+(curFamSlide*100)+'%)';
+  $('#fmCap').textContent=data.imgs[curFamSlide].cap+' · (ปัดซ้าย/ขวา)';
+  fmDots.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('on',i===curFamSlide)});
+}
+document.querySelectorAll('[data-fam]').forEach(function(btn){btn.addEventListener('click',function(){openFamGallery(this.dataset.fam,0)})});
+$('#fmClose').addEventListener('click',function(){famModal.classList.remove('on')});
+famModal.addEventListener('click',function(e){if(e.target===famModal)famModal.classList.remove('on')});
+$('#fmPrev').addEventListener('click',function(){updateFamSlide(curFamSlide-1)});
+$('#fmNext').addEventListener('click',function(){updateFamSlide(curFamSlide+1)});
+$('#fmViewport').addEventListener('touchstart',function(e){touchStartX=e.changedTouches[0].clientX},{passive:true});
+$('#fmViewport').addEventListener('touchend',function(e){var diff=e.changedTouches[0].clientX-touchStartX;if(Math.abs(diff)>38)updateFamSlide(curFamSlide+(diff<0?1:-1))},{passive:true});
+document.querySelectorAll('[data-loc]').forEach(function(el){
+  el.addEventListener('click',function(){
+    var idx=+this.dataset.loc;
+    FAM_GALLERY._loc={title:'สถานที่สำคัญ (ปัดซ้ายเพื่อสลับ)',imgs:LOCATIONS.map(function(l){return{src:l.img,cap:l.title}})};
+    openFamGallery('_loc',idx);
+  });
+});
+
+var pg=['p0','p1','p2'].map(function(i){return document.getElementById(i)}),st=$('#sv'),pm=$('#pm'),tm,si=0,k=0;
+function renderProfile(){
+  $('#p0').innerHTML=
+    '<div class="tp"><span class="lt"><span class="stor" id="avst"><img src="'+RING+'" alt=""></span>gide_s0lf</span><span>☰</span></div>'+
+    '<div class="hd"><div class="av" id="avbig"><img src="'+AV+'" alt=""></div><div class="st"><div><b>'+PO.length+'</b>โพสต์</div><div><b>18k</b>ผู้ติดตาม</div><div><b>12</b>กำลังติดตาม</div></div></div>'+
+    '<div class="bio"><b>Gideon Feng-Sterling</b>สโลฟ / ชีคกี้ · ENTP · กลิ่นแป้งเย็นทับทิม<span class="sub">Shutter Intern (5M) · Cross-Border Logistics &amp; Trade</span></div>'+
+    '<div class="bt"><button class="f" id="fb">ติดตาม</button><button id="mb">ข้อความ</button></div>'+
+    '<div class="hls">'+ST.map(function(s,i){return '<div class="hl" data-i="'+i+'"><div><img src="'+RING+'" alt=""></div>'+s.n+'</div>'}).join('')+'</div>'+
+    '<div class="ig-tabs"><div class="ig-tab'+(activeIgTab==='posts'?' active':'')+'" data-tab="posts">▦ โพสต์</div><div class="ig-tab'+(activeIgTab==='reels'?' active':'')+'" data-tab="reels">🎞️ ไฮไลต์</div><div class="ig-tab'+(activeIgTab==='logs'?' active':'')+'" data-tab="logs">📁 แฟ้มลับ</div></div>'+
+    '<div class="tab-panel'+(activeIgTab==='posts'?' on':'')+'" id="panel-posts"><div class="gd">'+PO.map(function(p,idx){return '<div class="p-cell" data-post="'+idx+'"><img src="'+U+p.src+'" alt=""></div>'}).join('')+'</div></div>'+
+    '<div class="tab-panel'+(activeIgTab==='reels'?' on':'')+'" id="panel-reels"><div class="cat-list">'+ST.map(function(s,idx){return '<div class="cat-card" data-open-st="'+idx+'"><b>▶ หมวด: '+s.n+'</b><small>เปิดดูสตอรี่ ('+s.im.length+' ภาพ)</small></div>'}).join('')+'</div></div>'+
+    '<div class="tab-panel'+(activeIgTab==='logs'?' on':'')+'" id="panel-logs"><div class="cat-list">'+SECRET_LOGS.map(function(item){return '<div class="cat-card"><b>'+item.t+'</b><small>'+item.d+'</small></div>'}).join('')+'</div></div>';
+  bindProfileEvents();
+}
+function bindProfileEvents(){
+  $('#fb').addEventListener('click',function(){var o=this.classList.toggle('on');this.textContent=o?'กำลังติดตาม ✓':'ติดตาม'});
+  $('#mb').addEventListener('click',function(){go(1)});
+  $('#avst').addEventListener('click',function(){openSt(0)});
+  $('#avbig').addEventListener('click',function(){openSt(0)});
+  document.querySelectorAll('.hl').forEach(function(h){h.addEventListener('click',function(){openSt(+h.dataset.i)})});
+  document.querySelectorAll('.ig-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      activeIgTab=this.dataset.tab;
+      document.querySelectorAll('.ig-tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===activeIgTab)});
+      document.querySelectorAll('.tab-panel').forEach(function(pnl){pnl.classList.remove('on')});
+      var target=document.getElementById('panel-'+activeIgTab);if(target)target.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.p-cell').forEach(function(cell){cell.addEventListener('click',function(){openPostModal(+this.dataset.post)})});
+  document.querySelectorAll('[data-open-st]').forEach(function(card){card.addEventListener('click',function(){openSt(+this.dataset.openSt)})});
+}
+function openPostModal(idx){
+  var item=PO[idx];if(!item)return;
+  pm.classList.add('on');
+  pm.innerHTML='<div class="pm-hd"><span>โพสต์ของ gide_s0lf #'+(idx+1)+'</span><span id="pm-close">✕</span></div><img class="pm-img" src="'+U+item.src+'" alt=""><div class="pm-body"><div class="pm-act"><button id="pm-like">'+(item.liked?'❤️':'🤍')+' <span>'+item.likes.toLocaleString()+'</span></button><span>💬</span><span style="margin-left:auto;font-size:11.5px;color:#9fd8ff">'+item.time+'</span></div><div class="pm-cap"><b>gide_s0lf</b>'+item.cap+'</div><div class="pm-cmt">'+item.cmt+'</div></div>';
+  $('#pm-close').addEventListener('click',function(){pm.classList.remove('on')});
+  $('#pm-like').addEventListener('click',function(){item.liked=!item.liked;item.likes+=item.liked?1:-1;openPostModal(idx)});
+}
+renderProfile();
+
+function renderDMList(){
+  $('#p1').innerHTML='<div class="tp"><span>ข้อความ ({{user}})</span><span>✎</span></div>'+
+  CH.map(function(c,i){return '<div class="rw'+(i?'':' u')+'" data-c="'+i+'">'+(i?'<div class="l">ร</div>':'<img src="'+AV+'" alt="">')+'<div style="min-width:0;flex:1"><b>'+c.n+'</b><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+c.m[c.m.length-1]+'</small></div></div>'}).join('');
+}
+renderDMList();
+
+function renderChat(cIdx){
+  curChat=cIdx;var c=CH[cIdx];
+  pg[2].innerHTML='<div class="chat-wrap"><div class="tp"><span id="bk" style="cursor:pointer">‹ '+c.n+'</span><span style="font-size:11.5px;color:#8ce4ff">กำลังใช้งาน</span></div><div class="cm" id="cmsgs">'+c.m.map(function(t){var me=t.indexOf('คุณ: ')===0;return '<div class="m'+(me?' me':'')+'">'+(me?t.slice(5):t)+'</div>'}).join('')+'</div><form class="cin" id="cform"><input id="cinp" placeholder="พิมพ์ข้อความ..." autocomplete="off"><button>ส่ง</button></form></div>';
+  var box=$('#cmsgs');box.scrollTop=box.scrollHeight;
+  $('#bk').addEventListener('click',function(){renderDMList();go(1)});
+  $('#cform').addEventListener('submit',function(ev){
+    ev.preventDefault();var inp=$('#cinp'),v=inp.value.trim();if(!v)return;
+    c.m.push('คุณ: '+v);inp.value='';renderChat(cIdx);
+    var rList=c.replies||['รับทราบครับหัวหน้า'],rep=rList[repIdx[cIdx]%rList.length];repIdx[cIdx]++;
+    setTimeout(function(){c.m.push(rep);if(pg[2].classList.contains('on')&&curChat===cIdx)renderChat(cIdx)},900);
+  });
+}
+function go(p,c){pm.classList.remove('on');pg.forEach(function(e,i){e.classList.toggle('on',i===p)});$('#b0').classList.toggle('a',p===0);$('#b1').classList.toggle('a',p>0);if(p===1)renderDMList();if(p===2){$('#bdg').hidden=true;renderChat(c||0)}}
+$('#b0').addEventListener('click',function(){go(0)});
+$('#b1').addEventListener('click',function(){go(1)});
+pg[1].addEventListener('click',function(e){var r=e.target.closest('.rw');if(r)go(2,+r.dataset.c)});
+
+function openSt(i){si=i;k=0;st.classList.add('on');showSt()}
+function showSt(){
+  var s=ST[si];clearTimeout(tm);
+  st.innerHTML='<div class="sbar">'+s.im.map(function(_,j){return '<i class="'+(j<k?'d':j===k?'o':'')+'"><b></b></i>'}).join('')+'</div><div class="sh"><img src="'+RING+'" alt="">'+s.n+'<u id="sx">✕</u></div><img class="si" src="'+U+s.im[k]+'" alt="">'+(s.cap?'<div class="scap">'+s.cap[k]+'</div>':'')+'<div class="zn"><div id="zp"></div><div id="zn"></div></div>';
+  $('#sx').addEventListener('click',closeSt);
+  $('#zp').addEventListener('click',function(){stp(-1)});
+  $('#zn').addEventListener('click',function(){stp(1)});
+  tm=setTimeout(function(){stp(1)},3400);
+}
+function stp(d){k+=d;if(k<0)k=0;if(k>=ST[si].im.length){var el=$('.hl[data-i="'+si+'"]');if(el)el.classList.add('seen');if(si<ST.length-1){si++;k=0;showSt()}else closeSt();return}showSt()}
+function closeSt(){clearTimeout(tm);st.classList.remove('on')}
+
+function tick(){var d=new Date();$('#ck').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
+tick();setInterval(tick,30000);
+
+$('#wake').addEventListener('click',function(){
+  $('#off').classList.add('x');$('#fl').classList.add('go');
+  setTimeout(function(){
+    NT.forEach(function(t,i){
+      setTimeout(function(){
+        var d=document.createElement('div');d.className='tt';
+        d.innerHTML='<img src="'+AV+'" alt=""><div><b>gide_s0lf</b><br>'+t+'</div>';
+        d.addEventListener('click',function(){go(2,0)});
+        $('#nt').appendChild(d);$('#bdg').hidden=false;
+        setTimeout(function(){d.style.transition='opacity .6s';d.style.opacity=0;setTimeout(function(){d.remove()},600)},9000);
+      },i*850);
+    });
+  },650);
+});
+</script>
+</body>
+</html>
